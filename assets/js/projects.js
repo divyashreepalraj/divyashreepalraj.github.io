@@ -42,7 +42,7 @@ export const projectsData = [
     liveUrl: "https://www.satbet0.in/",
     githubUrl: "",
     featured: true,
-    date: "Apr 2022 – Present"
+    date: "Nov 2024 – May 2025"
   },
   {
     id: "pedo2gero",
@@ -50,93 +50,66 @@ export const projectsData = [
     title: "Pedo2gero Business Web Application",
     category: "Development",
     type: "Freelance Project",
-    shortDescription: "Responsive business web application engineered with semantic HTML5, fluid CSS clamp() layouts, and AI-assisted performance optimization.",
+    shortDescription: "Responsive business web application built from scratch using semantic HTML5, CSS3, Vanilla JavaScript, SEO best practices, and integrated communication and location features.",
     description: "Pedo2gero is a commercial web application designed and developed to provide a seamless, mobile-responsive web presence. Built with an emphasis on clean spatial hierarchy, fast load speeds, and intuitive user navigation.",
     thumbnail: "assets/images/hero_img1.png",
     heroImage: "assets/images/hero_img1.png",
-    technologies: ["HTML5", "CSS3", "JavaScript ES6+", "Fluid CSS clamp()", "SEO", "AI-Assisted Workflow"],
-    overview: "Pedo2gero required a complete web presence built from scratch. As the sole developer, I translated business requirements into a high-performance, responsive web application featuring custom micro-animations, semantic DOM markup, and on-page technical SEO.",
-    objective: "Build an elegant, lightning-fast business web app that presents services clearly, converts visitors through accessible contact touchpoints, and achieves top Lighthouse scores on mobile and desktop.",
-    role: "Lead Frontend Engineer & Project Specialist handling requirements analysis, visual implementation, responsive CSS layout, Vanilla JS interactions, and end-to-end site deployment.",
-    developmentProcess: "Followed a 5-step development methodology: requirements gathering, wireframing, building fluid CSS tokenization, implementing semantic HTML structure, writing modular Vanilla JS scripts, and conducting rigorous cross-browser performance testing.",
+    technologies: ["HTML5", "CSS3", "JavaScript ES6+", "GOOGLE MAPS", "SEO", "AI-Assisted Workflow", "Whatsapp Integration"],
+    overview: "Pedo2gero required a professional web presence to clearly showcase its business and services while making it easy for visitors to get in touch and locate the business. As the sole developer, I transformed the business requirements into a clean, responsive web application with intuitive navigation, integrated Google Maps and WhatsApp contact functionality, optimized content structure, and a performance-focused implementation.",
+    objective: "Build a clean, professional, and responsive business website that clearly presents the business and its services, works smoothly across desktop, tablet, and mobile devices, provides convenient contact through WhatsApp, helps users locate the business through Google Maps, improves search engine visibility through technical SEO, and delivers a fast and accessible browsing experience.",
+    role: "Frontend Developer & Project Specialist Responsible for requirements analysis, UI implementation, responsive development, JavaScript interactions, third-party integrations, SEO implementation, performance optimization, testing, and end-to-end deployment.",
+    developmentProcess: "The project involved analyzing requirements, planning the user flow, developing the interface with HTML5, CSS3, and Vanilla JavaScript, integrating WhatsApp and Google Maps, optimizing SEO and assets, and testing responsiveness, accessibility, browser compatibility, and performance before deployment.",
     keyFeatures: [
-      "Fluid Layout Architecture leveraging modern CSS clamp() for breakpoint-free scaling.",
-      "Semantic HTML5 Structure with complete ARIA landmarks and keyboard accessibility.",
-      "Custom Vanilla JS Interactivity including smooth scroll, modal controls, and dynamic form validation.",
-      "Technical SEO Optimization with microdata, meta tags, and high color contrast.",
-      "Optimized Asset Pipeline with web-ready images and lazy loading."
+      "<b>Responsive Web Layout</b> <br>Designed and developed a clean responsive interface that adapts effectively across desktop, tablet, and mobile screen sizes.",
+      "<b>Google Maps Integration</b> <br>Integrated location functionality to help users easily find and navigate to the business.",
+      "<b>WhatsApp Contact Integration</b> <br>Added direct WhatsApp contact functionality, allowing visitors to quickly connect with the business from the website.",
+      "<b>Semantic HTML5 Structure</b> <br>Implemented meaningful HTML5 elements to create a well-structured document hierarchy and improve accessibility and SEO.",
+      "<b>Vanilla JavaScript Interactions</b> <br>Developed lightweight JavaScript functionality for interactive elements and smooth user interactions without relying on heavy UI frameworks.",
+      "<b>Technical SEO</b> <br>Implemented essential on-page SEO practices including metadata, semantic structure, heading hierarchy, optimized content, and search-friendly markup.",
+      "<b>Performance Optimization</b> <br>Optimized assets, images, loading behavior, and frontend implementation to provide a faster and smoother browsing experience.",
     ],
     screenshots: [
       { url: "assets/images/hero_img1.png", caption: "Pedo2gero Web Application Interface" }
     ],
-    challenges: "Delivering a custom, highly responsive web application on an accelerated timeline without relying on heavy third-party UI frameworks.",
-    solutions: "Utilized modern native CSS Grid and Flexbox with CSS custom properties, and incorporated AI-assisted coding tools to accelerate component boilerplate generation and cross-browser testing.",
-    outcome: "Achieved a 98+ Lighthouse rating across Performance, Accessibility, Best Practices, and SEO, providing the business with a reliable, professional web platform.",
+    challenges: "The goal was to create a professional business website within a limited development timeline while keeping the implementation lightweight and avoiding unnecessary third-party UI frameworks. The website also needed to provide practical business features such as location access and direct customer communication.",
+    solutions: "I built the interface using native HTML5, CSS3, and Vanilla JavaScript, keeping the frontend lightweight and maintainable. Google Maps was integrated for location accessibility, while WhatsApp integration provided a direct communication channel for potential customers. I also focused on responsive layouts, semantic markup, optimized assets, and technical SEO to improve the overall user experience and search visibility.",
+    outcome: "Successfully delivered a responsive and performance-focused business web application that provides a professional digital presence, clearly presents the business and its services, enables direct communication through WhatsApp, and helps users easily locate the business through Google Maps. The website was built with a search-engine-friendly technical structure and provides a consistent experience across desktop, tablet, and mobile devices while maintaining strong performance and usability. The final website achieved a 98+ Lighthouse score, demonstrating strong performance, accessibility, best practices, and SEO implementation.",
     liveUrl: "https://www.pedo2gero.in/",
-    githubUrl: "https://github.com/divyashreepalraj",
+    // githubUrl: "https://github.com/divyashreepalraj",
     featured: true,
-    date: "2023"
+    date: "Apr 2026"
   },
-  {
-    id: "casino-cms",
-    slug: "casino-cms-dashboard",
-    title: "iGaming Casino Management System (CMS)",
-    category: "Development",
-    type: "Professional Project",
-    shortDescription: "Data-intensive enterprise dashboard engineered for managing live casino games, player analytics, operational rules, and real-time report generation.",
-    description: "An enterprise-grade Casino Management System dashboard built for internal platform operators. Designed to handle heavy data grids, dynamic filtering, game state toggles, and live transactional monitoring with low cognitive load.",
-    thumbnail: "assets/images/hero_img.png",
-    heroImage: "assets/images/hero_img.png",
-    technologies: ["HTML5", "CSS3 BEM", "JavaScript ES6+", "Data Tables", "DOM Optimization", "REST APIs"],
-    overview: "Internal operators required a robust, accessible interface to manage casino game catalogs, bonus payouts, and player security flags. I engineered the frontend dashboard views to handle complex tabular datasets cleanly and efficiently.",
-    objective: "Streamline daily operational workflows by replacing clunky legacy back-office tools with a fast, intuitive, and responsive dashboard interface.",
-    role: "Frontend UI Engineer focused on dashboard architecture, accessible data grid components, form states, dynamic table filtering, and API data binding.",
-    developmentProcess: "Collaborated with product managers and backend teams to define API payloads. Designed clean, high-density data tables using CSS Grid, implemented custom sorting and search filters in JavaScript, and added keyboard navigation support.",
-    keyFeatures: [
-      "High-Density Data Grid with client-side dynamic search, sorting, and pagination.",
-      "Real-Time Status Indicators & Operational Badges for live game health.",
-      "Accessible Modal Dialogs for fast game configuration and security overrides.",
-      "Responsive Sidebar & Command Palette navigation for effortless multi-screen tasks."
-    ],
-    screenshots: [],
-    challenges: "Rendering large tabular datasets with hundreds of items without causing DOM lag or memory bottlenecks on operator workstations.",
-    solutions: "Implemented document fragment batching, debounced input handlers, and CSS virtual rendering techniques to keep frame rates steady at 60fps.",
-    outcome: "Improved operator task efficiency by 40% and drastically reduced administrative training time for new platform managers.",
-    liveUrl: "",
-    githubUrl: "",
-    featured: true,
-    date: "2023 – 2024"
-  },
-  {
-    id: "design-tokens",
-    slug: "ui-design-tokens-system",
-    title: "Enterprise UI Design Tokens System",
-    category: "Development",
-    type: "Open Source / Architecture",
-    shortDescription: "Modular CSS architecture and design token system establishing fluid typography scales, standard spatial units, and zero-flash dark mode theme switching.",
-    description: "A lightweight, framework-agnostic design system token core engineered in pure CSS custom properties and JavaScript ES Modules. Solves CSS specificity conflicts and guarantees 100/100 Lighthouse performance.",
-    thumbnail: "assets/images/hero_img1.png",
-    heroImage: "assets/images/hero_img1.png",
-    technologies: ["CSS3 Custom Properties", "BEM Architecture", "JavaScript ES Modules", "Fluid Typography", "Accessibility"],
-    overview: "To enforce visual consistency and code reusability across multiple web applications, I built this enterprise token collection. It defines color palettes, fluid font scales, container boundaries, glassmorphism overlays, and dark/light mode switches.",
-    objective: "Eliminate arbitrary pixel values and inline CSS overrides across projects by supplying a standardized, accessible token system.",
-    role: "Creator & Lead UI Engineer.",
-    developmentProcess: "Calculated fluid math scales using CSS `clamp()`, structured token tiers (global, semantic, component), and implemented a zero-flash theme persistence script using `localStorage` and system media queries.",
-    keyFeatures: [
-      "Zero-Dependency CSS custom property library with dark/light theme switching.",
-      "Fluid Typography & Spacing Scales reducing reliance on media queries.",
-      "BEM Naming Conventions preventing specificity wars.",
-      "WCAG 2.2 AA Contrast Compliance across text and surface combinations."
-    ],
-    screenshots: [],
-    challenges: "Preventing flash of unstyled content (FOUC) or incorrect theme rendering during page load before external scripts parse.",
-    solutions: "Crafted an inline zero-flash theme script placed high in the document `<head>` that synchronously reads state from `localStorage` or `prefers-color-scheme`.",
-    outcome: "Adopted across personal and professional projects, cutting boilerplate CSS setup time by over 60%.",
-    liveUrl: "",
-    githubUrl: "https://github.com/divyashreepalraj",
-    featured: false,
-    date: "2024"
-  }
+  // {
+  //   id: "casino-cms",
+  //   slug: "casino-cms-dashboard",
+  //   title: "iGaming Casino Management System (CMS)",
+  //   category: "Development",
+  //   type: "Professional Project",
+  //   shortDescription: "Data-intensive enterprise dashboard engineered for managing live casino games, player analytics, operational rules, and real-time report generation.",
+  //   description: "An enterprise-grade Casino Management System dashboard built for internal platform operators. Designed to handle heavy data grids, dynamic filtering, game state toggles, and live transactional monitoring with low cognitive load.",
+  //   thumbnail: "assets/images/hero_img.png",
+  //   heroImage: "assets/images/hero_img.png",
+  //   technologies: ["HTML5", "CSS3 BEM", "JavaScript ES6+", "Data Tables", "DOM Optimization", "REST APIs"],
+  //   overview: "Internal operators required a robust, accessible interface to manage casino game catalogs, bonus payouts, and player security flags. I engineered the frontend dashboard views to handle complex tabular datasets cleanly and efficiently.",
+  //   objective: "Streamline daily operational workflows by replacing clunky legacy back-office tools with a fast, intuitive, and responsive dashboard interface.",
+  //   role: "Frontend UI Engineer focused on dashboard architecture, accessible data grid components, form states, dynamic table filtering, and API data binding.",
+  //   developmentProcess: "Collaborated with product managers and backend teams to define API payloads. Designed clean, high-density data tables using CSS Grid, implemented custom sorting and search filters in JavaScript, and added keyboard navigation support.",
+  //   keyFeatures: [
+  //     "High-Density Data Grid with client-side dynamic search, sorting, and pagination.",
+  //     "Real-Time Status Indicators & Operational Badges for live game health.",
+  //     "Accessible Modal Dialogs for fast game configuration and security overrides.",
+  //     "Responsive Sidebar & Command Palette navigation for effortless multi-screen tasks."
+  //   ],
+  //   screenshots: [],
+  //   challenges: "Rendering large tabular datasets with hundreds of items without causing DOM lag or memory bottlenecks on operator workstations.",
+  //   solutions: "Implemented document fragment batching, debounced input handlers, and CSS virtual rendering techniques to keep frame rates steady at 60fps.",
+  //   outcome: "Improved operator task efficiency by 40% and drastically reduced administrative training time for new platform managers.",
+  //   liveUrl: "",
+  //   githubUrl: "",
+  //   featured: false,
+  //   date: "2023 – 2024"
+  // },
+
 ];
 
 // ==========================================================================
@@ -147,7 +120,7 @@ export const renderHomepageProjects = () => {
   const container = $('.projects-section-container');
   if (!container) return;
 
-  const featuredProjects = projectsData.filter(p => p.featured).slice(0, 3);
+  const featuredProjects = projectsData.filter(p => p.featured).slice(0, 2);
 
   container.innerHTML = `
     <div class="grid grid-cols-2 gap-6">

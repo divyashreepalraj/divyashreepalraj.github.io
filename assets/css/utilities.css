@@ -154,3 +154,18 @@
   font-size: var(--font-size-lg);
   max-width: 650px;
 }
+
+.contact_section {
+  padding-bottom: 0;
+}
+
+
+@media screen and (max-width: 575px) {
+  .section-header .section-title {
+    font-size: 30px;
+  }
+
+  .section-header .section-description {
+    font-size: 18px;
+  }
+}
