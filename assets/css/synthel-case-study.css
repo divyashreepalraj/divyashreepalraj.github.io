@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap');
+
+.synthel-case {
+  --font-family-base: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+  --font-family-heading: var(--font-family-base);
+  font-family: var(--font-family-base);
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  color: var(--text-primary);
+}
+
+.synthel-breadcrumb,
+.synthel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.synthel-breadcrumb a,
+.synthel-footer a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.synthel-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 7vw, 5rem);
+}
+
+.synthel-kicker {
+  color: var(--text-secondary);
+  font: 500 var(--font-size-xs)/1.5 var(--font-family-mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.synthel-hero h1 {
+  margin-block: var(--space-3) var(--space-4);
+  font-size: var(--font-size-display);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.synthel-intro {
+  max-width: 39ch;
+  color: var(--text-secondary);
+}
+
+.synthel-live {
+  margin-top: var(--space-6);
+}
+
+.synthel-cover {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.synthel-cover img,
+.synthel-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.synthel-facts {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 0.7fr;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--border-color);
+}
+
+.synthel-facts dt {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.synthel-facts dd {
+  margin-top: var(--space-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+.synthel-section {
+  padding-block: clamp(2rem, 6vw, 4rem);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.synthel-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3) var(--space-8);
+  align-items: baseline;
+  margin-bottom: var(--space-6);
+}
+
+.synthel-section-heading h2 {
+  font-size: var(--font-size-2xl);
+  letter-spacing: -0.025em;
+}
+
+.synthel-section-heading p,
+.synthel-workflows p {
+  color: var(--text-secondary);
+}
+
+.synthel-banner {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-color-secondary);
+}
+
+.synthel-banner figcaption {
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-secondary);
+  font: 500 var(--font-size-xs)/1.5 var(--font-family-mono);
+}
+
+.synthel-banner a {
+  display: block;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.synthel-banner img {
+  border-radius: inherit;
+}
+
+.synthel-gallery,
+.synthel-workflows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.synthel-gallery {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.synthel-brand-image {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: clamp(11rem, 30vw, 21rem);
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #ecebfa;
+}
+
+.synthel-id-display {
+  background: #dfe1f6;
+}
+
+.synthel-brand-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: var(--shadow-md);
+}
+
+.synthel-gallery figcaption {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.synthel-workflows > div {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-color-secondary);
+}
+
+.synthel-workflows h3 {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-lg);
+}
+
+.synthel-footer {
+  justify-content: space-between;
+  padding-block: var(--space-5) var(--space-12);
+}
+
+@media (max-width: 680px) {
+  .synthel-hero,
+  .synthel-section-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .synthel-cover img {
+    aspect-ratio: 1.55;
+    object-fit: cover;
+  }
+
+  .synthel-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .synthel-facts div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 460px) {
+  .synthel-gallery,
+  .synthel-workflows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

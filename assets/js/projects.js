@@ -5,6 +5,7 @@
 
 import { $, $$ } from './utilities.js';
 import { updateSEO } from './seo.js';
+import { synthelProject, renderSynthelCaseStudy } from './synthel-case-study.js';
 
 // ==========================================================================
 // DEVELOPMENT PROJECTS DATA
@@ -120,20 +121,11 @@ export const renderHomepageProjects = () => {
   const container = $('.projects-section-container');
   if (!container) return;
 
-  const featuredProjects = projectsData.filter(p => p.featured).slice(0, 2);
+  const featuredProjects = [synthelProject, ...projectsData.filter(p => p.featured)].slice(0, 2);
 
   container.innerHTML = `
     <div class="grid grid-cols-2 gap-6">
       ${featuredProjects.map(project => createProjectCardHTML(project)).join('')}
-    </div>
-
-    <div style="margin-top: 3rem; text-align: center;">
-      <a href="projects.html" class="btn btn-primary magnetic" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem;">
-        View All Projects
-        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-        </svg>
-      </a>
     </div>
   `;
 };
@@ -155,7 +147,7 @@ export const renderProjectsListing = () => {
 
   container.innerHTML = `
     <div class="grid grid-cols-2 gap-6">
-      ${projectsData.map(project => createProjectCardHTML(project)).join('')}
+      ${[synthelProject, ...projectsData].map(project => createProjectCardHTML(project)).join('')}
     </div>
   `;
 };
@@ -169,9 +161,9 @@ const createProjectCardHTML = (project) => {
     <article class="project-card glass-card shimmer" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
       <div>
         <!-- PROJECT BADGES -->
-        <div class="flex items-center justify-between gap-2" style="margin-bottom: 0.75rem;">
+        <div class="project-card-meta">
           <span class="badge badge-accent">${project.type}</span>
-          <span class="font-mono text-muted" style="font-size: var(--font-size-xs);">${project.date}</span>
+          ${project.date ? `<span class="font-mono text-muted" style="font-size: var(--font-size-xs);">${project.date}</span>` : ''}
         </div>
 
         <!-- TITLE -->
@@ -213,7 +205,7 @@ export const renderProjectDetail = () => {
   const urlParams = new URLSearchParams(window.location.search);
   const projectSlug = urlParams.get('project') || urlParams.get('id');
 
-  const project = projectsData.find(p => p.slug === projectSlug || p.id === projectSlug) || projectsData[0];
+  const project = [synthelProject, ...projectsData].find(p => p.slug === projectSlug || p.id === projectSlug) || projectsData[0];
 
   if (!project) {
     container.innerHTML = `
@@ -237,7 +229,7 @@ export const renderProjectDetail = () => {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": project.title,
-      "description": project.description,
+      "description": project.description || project.shortDescription,
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web Browser",
       "author": {
@@ -246,6 +238,11 @@ export const renderProjectDetail = () => {
       }
     }
   });
+
+  if (project === synthelProject) {
+    renderSynthelCaseStudy(container);
+    return;
+  }
 
   // Calculate Next and Previous Projects
   const currentIndex = projectsData.findIndex(p => p.id === project.id);

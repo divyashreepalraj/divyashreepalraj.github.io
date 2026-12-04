@@ -8,6 +8,7 @@ import { setTheme } from './theme.js';
 
 const searchItems = [
   { title: "Go to Home / Hero", category: "Navigation", url: "#hero", icon: "🏠" },
+  { title: "Verified Certifications & Credentials", category: "Navigation", url: "#certifications", icon: "📜" },
   { title: "Visual Evolution Journey", category: "Navigation", url: "#about", icon: "👤" },
   { title: "Work Experience & Digient", category: "Navigation", url: "#experience", icon: "💼" },
   { title: "Skills Matrix & Technologies", category: "Navigation", url: "#skills", icon: "⚡" },

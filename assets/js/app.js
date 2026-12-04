@@ -11,6 +11,7 @@ import { initCommandPalette } from './commandPalette.js';
 import { renderHomepageProjects, renderProjectsListing, renderProjectDetail } from './projects.js';
 import { renderHomepageBlog, renderBlogListing, renderBlogPostDetail } from './blog.js';
 import { initTestimonials } from './testimonials.js';
+import { initCertifications } from './certifications.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('🚀 Initializing Divya Shree P Portfolio Engineering Application...');
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Homepage (index.html)
     renderHomepageProjects();
     renderHomepageBlog();
+    initCertifications();
     initTestimonials();
   }
 

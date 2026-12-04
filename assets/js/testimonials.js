@@ -21,9 +21,7 @@ export const initTestimonials = () => {
         '.carousel-btn-next'
     );
 
-    const dotsContainer = document.querySelector(
-        '.carousel-dots'
-    );
+    const dotsContainer = container?.querySelector('.carousel-dots');
 
     if (!container || !track) return;
 
@@ -118,7 +116,11 @@ export const initTestimonials = () => {
 
     let resizeTimer = null;
 
+    let gesture = null;
+    let suppressDragClick = false;
     const AUTOPLAY_INTERVAL = 5000;
+    const DRAG_THRESHOLD = 8;
+    const SWIPE_THRESHOLD = 40;
 
 
     /* =====================================================
@@ -294,6 +296,8 @@ export const initTestimonials = () => {
     };
 
 
+    const getStep = () => getCardWidth() + getGap();
+
     /* =====================================================
        UPDATE SLIDER
     ===================================================== */
@@ -318,29 +322,7 @@ export const initTestimonials = () => {
             );
 
 
-        /*
-         * Measure the REAL rendered
-         * card width.
-         */
-
-        const cardWidth =
-            getCardWidth();
-
-        const gap =
-            getGap();
-
-
-        /*
-         * Distance to move one card.
-         */
-
-        const step =
-            cardWidth + gap;
-
-
-        const moveDistance =
-            currentIndex * step;
-
+        const moveDistance = currentIndex * getStep();
 
         /*
          * Respect reduced motion.
@@ -454,12 +436,7 @@ export const initTestimonials = () => {
 
         } else {
 
-            currentIndex =
-                Math.max(
-                    0,
-                    currentIndex -
-                    cardsPerView
-                );
+            currentIndex = (getCurrentPage() - 1) * cardsPerView;
 
         }
 
@@ -477,7 +454,8 @@ export const initTestimonials = () => {
 
         if (
             isReducedMotion() ||
-            autoSlideTimer
+            autoSlideTimer ||
+            gesture
         ) {
             return;
         }
@@ -631,94 +609,76 @@ export const initTestimonials = () => {
 
 
     /* =====================================================
-       TOUCH SWIPE
+       POINTER SWIPE
     ===================================================== */
 
-    let touchStartX = 0;
+    track.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0 || gesture || getMaxIndex() === 0) return;
+        suppressDragClick = false;
+        gesture = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            dragging: false,
+        };
+        stopAutoSlide();
+    });
 
-    let touchCurrentX = 0;
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== gesture?.pointerId) return;
+        const deltaX = event.clientX - gesture.startX;
+        const deltaY = event.clientY - gesture.startY;
 
-    let isTouching = false;
-
-
-    track.addEventListener(
-        'touchstart',
-        (event) => {
-
-            touchStartX =
-                event.touches[0]
-                    .clientX;
-
-            touchCurrentX =
-                touchStartX;
-
-            isTouching = true;
-
-            stopAutoSlide();
-
-        },
-        {
-            passive: true
+        if (!gesture.dragging) {
+            if (Math.abs(deltaX) < DRAG_THRESHOLD || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+            gesture.dragging = true;
+            track.setPointerCapture(event.pointerId);
         }
-    );
 
+        const step = getStep();
+        const offset = Math.min(0, Math.max(-getMaxIndex() * step, -currentIndex * step + deltaX));
+        track.style.transition = 'none';
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+    });
 
-    track.addEventListener(
-        'touchmove',
-        (event) => {
+    const finishGesture = (event) => {
+        if (event.pointerId !== gesture?.pointerId) return;
+        const { dragging, startX } = gesture;
+        gesture = null;
 
-            if (!isTouching) return;
+        if (dragging) {
+            suppressDragClick = event.type === 'pointerup';
+            const deltaX = event.clientX - startX;
 
-            touchCurrentX =
-                event.touches[0]
-                    .clientX;
-
-        },
-        {
-            passive: true
-        }
-    );
-
-
-    track.addEventListener(
-        'touchend',
-        () => {
-
-            if (!isTouching) return;
-
-            isTouching = false;
-
-
-            const difference =
-                touchStartX -
-                touchCurrentX;
-
-
-            const SWIPE_THRESHOLD = 40;
-
-
-            if (
-                Math.abs(difference) >=
-                SWIPE_THRESHOLD
-            ) {
-
-                if (difference > 0) {
-
-                    nextSlide();
-
-                } else {
-
-                    previousSlide();
-
-                }
-
+            if (suppressDragClick && deltaX <= -SWIPE_THRESHOLD) {
+                nextSlide();
+            } else if (suppressDragClick && deltaX >= SWIPE_THRESHOLD) {
+                previousSlide();
+            } else {
+                updateSlider();
             }
-
-
-            restartAutoSlide();
-
         }
-    );
+
+        if (!container.matches(':focus-within') &&
+            (event.pointerType !== 'mouse' || !container.matches(':hover'))) {
+            startAutoSlide();
+        }
+    };
+
+    window.addEventListener('pointerup', finishGesture);
+    window.addEventListener('pointercancel', finishGesture);
+    track.addEventListener('lostpointercapture', (event) => {
+        if (event.target === track) finishGesture(event);
+    });
+
+    // Prevent native link dragging and keep a swipe from opening a LinkedIn profile.
+    track.addEventListener('dragstart', (event) => event.preventDefault());
+    track.addEventListener('click', (event) => {
+        if (!suppressDragClick || event.detail === 0) return;
+        suppressDragClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+    }, true);
 
 
     /* =====================================================
